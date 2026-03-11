@@ -1,0 +1,129 @@
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --accent:#1f2937;
+  --btn:#111827;
+  --btn-hover:#1f2937;
+  --text:#e6edf3;
+  --accent-2:#06b6d4;
+  --operator:#ff9f43;
+  --danger:#ef4444;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg),#071023);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.calculator{
+  width:100%;
+  max-width:420px;
+  margin:48px auto;
+  background:linear-gradient(180deg,var(--panel),#071024);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 10px 30px rgba(2,6,23,0.6);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.calc-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.calc-header h1{
+  margin:0;
+  font-size:1.05rem;
+  color:#cfeff7;
+  font-weight:600;
+}
+
+.display{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:10px;
+  padding:18px;
+  font-size:2rem;
+  text-align:right;
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  color:var(--text);
+  overflow:hidden;
+  word-break:break-all;
+}
+
+.keys{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:10px;
+}
+
+.btn{
+  background:var(--btn);
+  border: none;
+  color:var(--text);
+  padding:16px 12px;
+  border-radius:10px;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:transform .06s ease, background .12s ease;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.35) inset;
+}
+
+.btn:active{ transform: translateY(1px); }
+
+.btn:hover{ background:var(--btn-hover); }
+
+.operator{
+  background: linear-gradient(180deg,#ffb86b, #ff9f43);
+  color:#0b1220;
+  font-weight:600;
+  box-shadow:none;
+}
+
+.equals{
+  grid-column: 4 / 5;
+  grid-row: 5 / 6;
+  background: linear-gradient(180deg,#06b6d4,#0891b2);
+  color:#02121a;
+  font-weight:700;
+  font-size:1.15rem;
+  border-radius:10px;
+}
+
+.wide{
+  grid-column: 1 / 3;
+  text-align:left;
+  padding-left:20px;
+}
+
+.function{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color:#a6b5c3;
+}
+
+.note{
+  font-size:0.78rem;
+  color:#9db3c1;
+  text-align:center;
+  opacity:0.9;
+}
+
+/* Responsive */
+@media (max-width:420px){
+  .calculator{ margin:18px; }
+  .display{ font-size:1.6rem; min-height:64px; padding:12px; }
+  .btn{ padding:12px; font-size:1rem; }
+}
